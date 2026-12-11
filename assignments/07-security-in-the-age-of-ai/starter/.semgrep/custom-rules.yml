@@ -1,0 +1,28 @@
+# Two rules the registry configs (auto, p/secrets, p/gitleaks, p/xss) did not cover for this app.
+rules:
+  - id: hardcoded-credential-assignment
+    languages: [python]
+    severity: ERROR
+    message: >-
+      '$NAME' is assigned a string literal. Credentials in source end up in git history;
+      read them from the environment (os.environ) instead.
+    metadata:
+      category: security
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+    patterns:
+      - pattern: $NAME = "..."
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(api_?key|secret|token|password|passwd).*
+  - id: innerhtml-assignment
+    languages: [generic]
+    paths:
+      include: ["*.html", "*.js"]
+    severity: ERROR
+    message: >-
+      Assigning to innerHTML parses the value as HTML. With server data this is an XSS sink;
+      build nodes with textContent instead.
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    pattern: $EL.innerHTML = ...

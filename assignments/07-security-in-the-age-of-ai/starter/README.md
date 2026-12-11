@@ -7,7 +7,7 @@ in the header of `main.py` — that's your answer key.
 ## Setup
 ```bash
 pip install -r requirements.txt
-pytest                      # 3 tests should pass
+pytest                      # 7 tests should pass
 uvicorn main:app --reload   # http://localhost:8000  (docs at /docs)
 ```
 
@@ -20,10 +20,15 @@ Scan the backend code, `static/index.html`, `requirements.txt`, and config for s
 ## Endpoints
 - `GET /books?q=...`, `GET /books/{id}`
 - `POST /reviews` `{ "book_id": 1, "text": ... }`, `GET /reviews/{id}`
-- `POST /summarize-review` `{ "text": ... }` — needs Ollama running (`llama3.1:8b`) for
-  the prompt-injection exercise
+- `POST /summarize-review` `{ "text": ... }` — calls the Claude API (`claude-haiku-5-5`);
+  set `ANTHROPIC_API_KEY` in your environment (see `.env.example`), never in source
 
 ## Files
 - `main.py` — the vulnerable app (planted-issue list in the header)
 - `static/index.html` — frontend with an XSS sink
 - `test_main.py` — pytest suite (non-LLM paths)
+
+## Status of this copy
+All planted issues except the history of the old secret are fixed; see [`writeup.md`](writeup.md).
+Scans: `semgrep scan --config auto`, `semgrep scan --config .semgrep/custom-rules.yml`,
+`pip-audit -r requirements.txt`.
