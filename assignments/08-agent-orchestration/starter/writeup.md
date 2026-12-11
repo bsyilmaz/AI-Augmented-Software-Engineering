@@ -1,4 +1,4 @@
-# Week 7 Writeup: Recipe Box Sprint
+# Week 8 Writeup: Recipe Box Sprint (Agent Orchestration)
 
 **Agents:** Claude Code (Claude Opus 5.5). One coordinating session started separate background
 agents, each with its own prompt, working directory and context. **Result:** Tasks 1, 2 and 3 are
